@@ -25,13 +25,13 @@ Dữ liệu của hai bản tách riêng, không tự chuyển qua lại.
 
 ## Cách dùng
 
-**Trên máy tính:** bấm nút **Code → Download ZIP** trên trang GitHub, giải nén, rồi mở tệp `index.html` bằng Chrome hoặc Edge.
+**Trên máy tính:** mở link bên dưới bằng Chrome hoặc Edge, bấm biểu tượng cài đặt trên thanh địa chỉ để cài thành app. Muốn dùng không qua mạng ngay từ đầu thì tải **Code → Download ZIP**, giải nén rồi mở `index.html`.
 
-**Cài như ứng dụng trên điện thoại:** app cần chạy trên một địa chỉ web (https), ví dụ qua GitHub Pages. Kho này đang để riêng tư, nên với tài khoản GitHub miễn phí thì chưa bật được GitHub Pages. Có hai cách:
-1. Chuyển kho sang công khai rồi bật Pages (Settings → Pages → Branch: main). Ai có link cũng xem được code, nhưng dữ liệu của anh vẫn chỉ nằm trên máy anh.
-2. Đưa thư mục lên một dịch vụ lưu trữ web khác, như Netlify hoặc Cloudflare Pages.
+**Mở và cài trên điện thoại:** vào https://vietsea-11.github.io/ke-hoach-ca-nhan/
+- iPhone: mở bằng Safari, bấm nút Chia sẻ, chọn **Thêm vào MH chính**.
+- Android: mở bằng Chrome, bấm menu ⋮, chọn **Cài đặt ứng dụng** hoặc **Thêm vào màn hình chính**.
 
-Mở địa chỉ đó trên điện thoại, chọn **Thêm vào Màn hình chính** (trên iPhone dùng Safari, trên Android dùng Chrome).
+Trang web chạy từ nhánh `gh-pages`. Mỗi lần cập nhật app, đẩy code lên cả nhánh `main` và nhánh `gh-pages`.
 
 ## Sao lưu dữ liệu
 
