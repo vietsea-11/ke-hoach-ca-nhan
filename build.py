@@ -22,9 +22,9 @@ r('<title>', '''<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Kế hoạch">
+<meta name="apple-mobile-web-app-title" content="My Vietsea">
 <title>''')
-s = re.sub(r'<title>.*?</title>', '<title>Kế hoạch cá nhân</title>', s, count=1)
+s = re.sub(r'<title>.*?</title>', '<title>My Vietsea</title>', s, count=1)
 
 # Ẩn các phần cần Claude
 r('</head>', '''<script>document.documentElement.classList.add('std')</script>

@@ -1,4 +1,4 @@
-# Kế hoạch cá nhân – VIETSEA
+# My Vietsea
 
 App quản lý việc, mục tiêu và tài chính cá nhân. Chạy trên trình duyệt, cài được lên điện thoại và máy tính như một ứng dụng.
 

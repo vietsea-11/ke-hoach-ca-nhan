@@ -1,5 +1,5 @@
 // Lưu sẵn các tệp của app để mở được cả khi không có mạng.
-const CACHE = 'ke-hoach-v2';
+const CACHE = 'ke-hoach-v3';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'cover.jpg', 'cover-light.jpg', 'logo.jpg', 'logo-light.jpg', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'mark.png', 'mark-light.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
