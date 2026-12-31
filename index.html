@@ -344,6 +344,10 @@ li.cal .tm{width:44px;text-align:center;font-weight:600;font-size:14px;color:var
 .dl{display:inline-flex;align-items:center;gap:4px;font-weight:600;font-size:14px}
 .dl.bad{color:var(--red)}.dl.good{color:#7fd6a4}.dl.flat{color:var(--mute)}
 .cmprows{margin-top:14px}
+.vin{display:flex;gap:8px;align-items:stretch}.vin input{flex:1;min-width:0}
+.mic{flex:none;min-width:56px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 14px Arial,"Liberation Sans",Helvetica,sans-serif;border-radius:0;cursor:pointer;padding:0 12px}
+.mic[aria-pressed=true]{background:var(--sky);color:#04252B;border-color:var(--sky)}
+.mic[hidden]{display:none}
 .jchart{width:100%;height:auto;display:block;margin-top:8px}.jchart text{font:12px Arial,"Liberation Sans",Helvetica,sans-serif;fill:var(--mute)}.jchart .gl{stroke:var(--line);stroke-width:1}
 .jchart .cb{stroke:none}.jchart .cb.prev{fill:none!important;stroke-width:2}.jchart .bud{stroke:var(--ink);stroke-width:2;stroke-dasharray:4 3}
 .lgd .lb{display:inline-block;width:16px;height:0;border-top:2px dashed var(--ink);vertical-align:middle;margin-right:6px;background:none}
@@ -463,10 +467,10 @@ li.cal .tm{width:44px;text-align:center;font-weight:600;font-size:14px;color:var
       <label class="fl" id="lcat"><span>Nhóm</span><select id="mc"></select></label>
       <label class="fl"><span>Ngày</span><input id="md" type="date"></label>
     </div>
-    <label class="fl wide"><span>Nội dung</span><input id="mn" placeholder="Ví dụ: đổ xăng, tiền điện, lương tháng 12"></label>
+    <label class="fl wide"><span>Nội dung</span><span class="vin"><input id="mn" placeholder="Ví dụ: đổ xăng, tiền điện, lương tháng 12"><button type="button" class="mic" data-for="mn" aria-label="Nói nội dung" aria-pressed="false" hidden>Nói</button></span></label>
     <details id="mdet"><summary>Thêm chi tiết</summary>
       <div class="mrow">
-        <label class="fl" id="lwho"><span id="mwl">Chi cho ai</span><input id="mw" list="whol" maxlength="60" placeholder="Không bắt buộc"><datalist id="whol"></datalist></label>
+        <label class="fl" id="lwho"><span id="mwl">Chi cho ai</span><span class="vin"><input id="mw" list="whol" maxlength="60" placeholder="Không bắt buộc"><button type="button" class="mic" data-for="mw" aria-label="Nói tên đối tượng" aria-pressed="false" hidden>Nói</button></span><datalist id="whol"></datalist></label>
         <label class="fl" id="ljar"><span id="mjl">Hũ</span><select id="mj"></select></label>
       </div>
     </details>
@@ -1042,6 +1046,28 @@ $('kout').addEventListener('click',()=>setKind('out'));$('kin').addEventListener
 $('mc').addEventListener('change',()=>{if(kind==='out')$('mj').value=CMAP[$('mc').value]||'ty';$('mn').classList.remove('need')});
 $('md').addEventListener('change',()=>{if(kind==='in')$('mj').innerHTML=fundOpts()});
 function setSub(s){fsub=s;document.querySelectorAll('[data-fs]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fs===s));['tq','so','bc'].forEach(k=>$('fs-'+k).hidden=k!==s);if(s==='bc')renderTrend()}
+(function(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;
+  let rec=null,cur=null;
+  const stop=()=>{try{rec&&rec.stop()}catch(e){}};
+  const off=()=>{if(cur){cur.btn.setAttribute('aria-pressed','false');cur.btn.textContent='Nói'}cur=null;rec=null};
+  document.querySelectorAll('.mic').forEach(btn=>{
+    btn.hidden=false;
+    btn.addEventListener('click',()=>{
+      const inp=$(btn.dataset.for),st=$('mstat');
+      if(cur){const same=cur.btn===btn;stop();if(same)return}
+      try{
+        rec=new SR();rec.lang='vi-VN';rec.interimResults=true;rec.continuous=false;
+        const base=inp.value.trim();cur={btn,inp};
+        btn.setAttribute('aria-pressed','true');btn.textContent='Dừng';st.textContent='Đang nghe. Anh nói xong thì bấm Dừng.';
+        rec.onresult=e=>{let t='';for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;t=t.trim();inp.value=(base?base+' ':'')+t;inp.dispatchEvent(new Event('input',{bubbles:true}));inp.classList.remove('need')};
+        rec.onerror=e=>{st.textContent=e.error==='not-allowed'||e.error==='service-not-allowed'?'Máy chưa cho dùng micro. Anh bật quyền micro cho trình duyệt, hoặc dùng mic trên bàn phím.':e.error==='no-speech'?'Em chưa nghe thấy tiếng. Anh bấm Nói và thử lại.':'Không nghe được. Anh dùng mic trên bàn phím nhé.'};
+        rec.onend=()=>{const had=inp.value.trim()!==base;off();if(had&&/^Đang nghe/.test(st.textContent))st.textContent='Đã điền. Anh kiểm tra lại chữ rồi bấm Ghi.'};
+        rec.start();
+      }catch(err){off();st.textContent='Không bật được micro. Anh dùng mic trên bàn phím nhé.'}
+    });
+  });
+})();
 let rzT;window.addEventListener('resize',()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if(fsub==='bc')renderTrend()},150)});
 document.querySelectorAll('[data-fs]').forEach(b=>b.addEventListener('click',()=>setSub(b.dataset.fs)));
 function resetForm(){editM=null;$('mcancel').hidden=true;$('ma').value='';$('mn').value='';$('mw').value='';$('mn').classList.remove('need');setKind(kind)}
