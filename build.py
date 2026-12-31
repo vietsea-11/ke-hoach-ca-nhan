@@ -17,7 +17,7 @@ s = re.sub(r'<script type="application/json" id="claude-artifacts-manifest">.*?<
 
 # PWA: cài lên màn hình chính điện thoại, chạy khi không có mạng
 r('<title>', '''<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0a1424">
+<meta name="theme-color" content="#04252B">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">

@@ -4,7 +4,7 @@ App quản lý việc, mục tiêu và tài chính cá nhân. Chạy trên trìn
 
 ## Có gì trong app
 
-- **Tổng quan:** ảnh đại diện, logo, các số liệu chính về việc, mục tiêu và tiết kiệm trong tháng.
+- **Tổng quan:** ảnh đại diện, logo VIETSEA, các số liệu chính về việc, mục tiêu và tiết kiệm trong tháng.
 - **Việc:** chia thành việc Cá nhân và việc Công ty, có hạn chót, mức ưu tiên và nhóm. Việc tự xếp theo Quá hạn, Hôm nay, Ngày mai, Tuần này.
 - **Mục tiêu:** mỗi mục tiêu có hạn chót, được chia thành các giai đoạn nhỏ, tiến độ hiện bằng vòng tròn. Bước nào chưa làm kịp thì tự dồn sang giai đoạn sau để làm bù, kèm nhắc nhở.
 - **Tài chính:** thu chi chia theo 6 hũ (55% thiết yếu, 10% đầu tư, 10% tiết kiệm, 10% hưởng thụ, 10% phát triển, 5% cho đi). Hũ nào sắp hết hoặc vượt mức thì app báo. Tiền tiết kiệm phải giữ tối thiểu 10%. Có so sánh với tháng trước.
